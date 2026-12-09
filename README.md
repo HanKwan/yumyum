@@ -24,7 +24,7 @@ A team project developed by three members using Java, Spring Boot, Thymeleaf, an
 
 ### Ratings and Reviews
 
-- Rate recipes from 1 to 6 stars
+- Rate recipes from 1 to 5 stars
 - Write and manage reviews
 - One review per user for each recipe
 - Prevent users from reviewing their own recipes
