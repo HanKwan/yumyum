@@ -5,28 +5,45 @@
 body {
     font-family: Arial, sans-serif;
     background: #fffaf2;
-    text-align: center;
+    color: #343b32;
     margin: 0;
-    padding: 25px 15px;
+    padding: 45px 20px;
+    text-align: center;
 }
 
-h1 {
+/* Page heading */
+
+body > h1 {
     color: #426b45;
+    font-size: 32px;
+    margin: 0 0 10px;
 }
+
+body > p {
+    color: #777c70;
+    font-size: 15px;
+    margin: 0 0 30px;
+}
+
+/* Main camera card */
 
 .camera-container {
-    max-width: 650px;
-    margin: 30px auto;
-    padding: 20px;
-    background: #f0f0f0;
-    border-radius: 25px;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #eee9dd;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(70, 80, 55, 0.06);
 }
+
+/* Camera preview */
 
 .camera-screen {
     width: 100%;
-    height: 450px;
-    background: #555;
-    border-radius: 24px;
+    height: 430px;
+    background: #e8e8df;
+    border-radius: 18px;
     overflow: hidden;
     position: relative;
 }
@@ -40,167 +57,677 @@ h1 {
     object-fit: cover;
 }
 
-#preview {
-    display: none;
-}
-
 #camera {
     transform: scaleX(-1);
 }
 
+#preview {
+    display: none;
+}
+
+/* Camera controls */
+
 .camera-controls {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 30px 0 10px;
-}
-
-.side-button {
-    width: 75px;
-    height: 75px;
-    border: none;
-    border-radius: 20px;
-    background: #555;
-    color: white;
-    font-size: 30px;
-    position: relative;
-    cursor: pointer;
-}
-
-.side-button small,
-.shutter-button small {
-    position: absolute;
-    top: 85px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #333;
-    font-size: 15px;
-    white-space: nowrap;
-}
-
-.shutter-button small {
-    top: 118px;
-}
-
-#thumbnail {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 20px;
-    display: none;
-}
-
-.shutter-button {
-    width: 105px;
-    height: 105px;
-    border: 7px solid white;
-    outline: 3px solid #426b45;
-    border-radius: 50%;
-    background: #555;
-    position: relative;
-    cursor: pointer;
-}
-
-.shutter-button span {
-    display: block;
-    width: 80px;
-    height: 80px;
-    background: white;
-    border-radius: 50%;
-    margin: auto;
-}
-
-/* Confirmation below the photo */
-.review-panel {
-    display: none;
-    position: relative;
-    width: 100%;
-    background: transparent;
-    color: #333;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    padding: 25px 10px;
+    align-items: flex-start;
+    gap: 40px;
+    margin: 35px auto 20px;
 }
 
-.review-panel h2 {
-    font-size: 22px;
-    margin-bottom: 25px;
-}
+/* Gallery button */
 
-.review-buttons {
-    display: flex;
-    gap: 35px;
-}
-
-.review-buttons button {
-    width: 115px;
-    height: 115px;
-    border: none;
-    border-radius: 50%;
-    color: white;
-    font-size: 38px;
-    cursor: pointer;
+.gallery-control {
+    width: 90px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    gap: 12px;
 }
 
-.review-buttons span {
-    font-size: 16px;
-}
-
-.use-button {
-    background: #426b45;
-}
-
-.retake-button {
-    background: #777;
-}
-
-#status {
-    color: #426b45;
-    font-weight: bold;
-    margin-top: 50px;
-}
-
-button:active {
-    transform: scale(0.95);
-}
-
-@media (max-width: 600px) {
-    .camera-screen {
-        height: 420px;
-    }
-
-    .camera-container {
-        padding: 15px;
-    }
-}
-
-/* Photo button - Full thumbnail */
 #photoButton {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
     padding: 0;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
-    border-radius: 20px;
-    background: #555;
+    overflow: hidden;
+    border: 1px solid #dce5d8;
+    border-radius: 16px;
+    background: #f1f5ed;
+    color: #426b45;
+    cursor: pointer;
+}
+
+#galleryIcon {
+    font-size: 26px;
+    position: relative;
+    z-index: 1;
 }
 
 #thumbnail {
+    display: none;
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 20px;
-    display: none;
+    border-radius: 16px;
     z-index: 2;
 }
 
-#galleryIcon {
+.gallery-control small {
+    color: #555d50;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Shutter button */
+
+.shutter-button {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 5px solid white;
+    outline: 2px solid #426b45;
+    border-radius: 50%;
+    background: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
-    z-index: 1;
+    cursor: pointer;
+}
+
+.shutter-button span {
+    width: 56px;
+    height: 56px;
+    display: block;
+    background: white;
+    border-radius: 50%;
+}
+
+.shutter-button small {
+    position: absolute;
+    top: 87px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #555d50;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Photo confirmation */
+
+.review-panel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 10px 15px;
+    color: #343b32;
+}
+
+.review-panel h2,
+.selected-photo-panel h2 {
+    font-size: 22px;
+    margin: 0 0 10px;
+    color: #426b45;
+}
+
+.review-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.review-buttons button {
+    min-width: 145px;
+    padding: 15px 22px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.use-button {
+    background: #426b45;
+    color: white;
+}
+
+.retake-button {
+    background: #f1f2ed;
+    color: #555d50;
+    border: 1px solid #e0e3da;
+}
+
+.review-buttons span {
+    font-size: inherit;
+}
+
+/* Ready to scan */
+
+.selected-photo-panel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 10px 15px;
+    color: #343b32;
+}
+
+.selected-photo-panel > p {
+    color: #777c70;
+    font-size: 14px;
+    margin: 0 0 22px;
+}
+
+.selected-photo-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.scan-button,
+.gallery-button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.scan-button {
+    background: #426b45;
+    color: white;
+}
+
+.gallery-button {
+    background: #f1f2ed;
+    color: #426b45;
+    border: 1px solid #e0e3da;
+}
+
+.selected-photo-buttons .retake-button {
+    padding: 14px 22px;
+    border: 1px solid #e0e3da;
+    border-radius: 12px;
+    background: #f1f2ed;
+    color: #555d50;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Ingredient panel */
+
+.ingredients-panel {
+    padding: 28px 10px 12px;
+    text-align: left;
+}
+
+.ingredients-panel > h2 {
+    color: #426b45;
+    font-size: 24px;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.ingredients-panel > p {
+    color: #777c70;
+    font-size: 14px;
+    text-align: center;
+    margin: 0 0 24px;
+}
+
+/* Ingredient chips */
+
+.ingredients-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.ingredient-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px 9px 15px;
+    background: #edf3e9;
+    border: 1px solid #dce8d7;
+    border-radius: 30px;
+    color: #426b45;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ingredient-chip button {
+    width: 21px;
+    height: 21px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #dce8d7;
+    color: #426b45;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ingredient-chip button:hover {
+    background: #cbdcc4;
+}
+
+/* Add ingredients card */
+
+.ingredient-add {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #fff8e9;
+    border: 1px solid #e9dfcf;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 24px auto 22px;
+    text-align: left;
+}
+
+.ingredient-add h3,
+.ingredients-actions h3 {
+    flex-basis: 100%;
+    font-family: Georgia, serif;
+    color: #456b60;
+    font-size: 18px;
+    margin: 0 0 5px;
+}
+
+/* Input row */
+
+.ingredient-input-row {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    gap: 10px;
+}
+
+#newIngredientInput {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #d8d4c8;
+    border-radius: 9px;
+    background: white;
+    color: #343b32;
+    font-size: 15px;
+    outline: none;
+}
+
+#newIngredientInput:focus {
+    border-color: #456b60;
+    box-shadow: 0 0 0 3px rgba(69, 107, 96, 0.1);
+}
+
+#addIngredientButton {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #456b60;
+    color: #fff8e9;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#addIngredientButton:hover {
+    background: #34564c;
+}
+
+/* Ingredient suggestions */
+
+#ingredientSuggestions {
+    flex-basis: 100%;
+    width: 100%;
+    margin-top: 4px;
+    color: #777c70;
+    font-size: 13px;
+}
+
+#ingredientSuggestions:empty {
+    display: none;
+}
+
+#ingredientSuggestions > p {
+    margin: 5px 0 10px;
+}
+
+#ingredientSuggestions button {
+    padding: 9px 14px;
+    margin: 3px 5px 3px 0;
+    border: 1px solid #dce5d8;
+    border-radius: 20px;
+    background: #f1f5ed;
+    color: #426b45;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#ingredientSuggestions button:hover {
+    background: #e2eddd;
+}
+
+#ingredientSuggestions button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* AI review section */
+
+.ai-review-section {
+    width: 100%;
+    padding: 17px;
+    margin-bottom: 15px;
+    border: 1px solid #eee8d9;
+    border-radius: 14px;
+    background: #fffdf8;
+}
+
+.ai-review-section h3 {
+    margin: 0 0 15px;
+    color: #8a7041;
+    font-size: 15px;
+}
+
+.ai-ingredient-suggestion {
+    padding: 12px 0;
+    border-top: 1px solid #eee9dd;
+}
+
+.ai-ingredient-suggestion:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.ai-ingredient-suggestion p {
+    margin: 0 0 9px;
+    color: #555d50;
+    font-size: 13px;
+}
+
+.ai-unsupported-message {
+    padding: 10px 13px;
+    margin: 0 0 18px;
+    border-radius: 9px;
+    background: #f5f3ed;
+    color: #777365;
+    font-size: 12px;
+}
+
+/* Ingredient actions */
+
+.ingredients-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #e9dfcf;
+}
+
+.ingredients-actions h3 {
+    margin-bottom: 2px;
+}
+
+.ingredients-actions button {
+    width: 100%;
+}
+
+.ingredients-actions .retake-button {
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Recipe results */
+
+.recipes-panel {
+    padding: 35px 10px 10px;
+}
+
+.recipes-panel h2 {
+    color: #456b60;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+#recipeStatus {
+    color: #817b73;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.search-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.search-result-card {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    background: #456b60;
+    border: 1px solid #34564c;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(84, 53, 31, 0.04);
+    color: #fff8e9;
+    text-align: left;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(84, 53, 31, 0.10);
+}
+
+.search-result-card img,
+.recipe-image-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}
+
+.recipe-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7eee8;
+    color: #456b60;
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+.recipe-info {
+    padding: 13px;
+}
+
+.recipe-info h2 {
+    margin: 0 0 10px;
+    padding: 0;
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.recipe-info h2::after {
+    display: none;
+}
+
+.recipe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.recipe-tags span {
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #dce9df;
+    color: #456b60;
+    font-size: 11px;
+}
+
+.view-recipe {
+    display: block;
+    margin-top: 12px;
+    color: #f4c6a9;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Status */
+
+#status {
+    color: #426b45;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 25px;
+}
+
+/* Interactions */
+
+button {
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.use-button:hover,
+.scan-button:hover {
+    background: #355a39;
+}
+
+.gallery-button:hover,
+.retake-button:hover,
+#photoButton:hover {
+    background: #e9efe5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    body {
+        padding: 30px 14px;
+    }
+
+    body > h1 {
+        font-size: 27px;
+    }
+
+    .camera-container {
+        padding: 14px;
+    }
+
+    .camera-screen {
+        height: 390px;
+    }
+
+    .camera-controls {
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .gallery-control {
+        width: 90px;
+    }
+
+    #photoButton,
+    .shutter-button {
+        width: 76px;
+        height: 76px;
+    }
+
+    .shutter-button span {
+        width: 56px;
+        height: 56px;
+    }
+
+    .shutter-button small {
+        top: 87px;
+    }
+
+    .review-buttons {
+        gap: 10px;
+    }
+
+    .review-buttons button {
+        min-width: 0;
+        flex: 1;
+        padding: 14px 10px;
+    }
+
+    .selected-photo-buttons {
+        flex-direction: column;
+    }
+
+    .selected-photo-buttons button {
+        width: 100%;
+    }
+
+    .ingredients-panel {
+        padding: 22px 2px 10px;
+    }
+
+    .ingredient-add {
+        padding: 15px;
+    }
+
+    .ingredient-input-row {
+        flex-direction: column;
+    }
+
+    #newIngredientInput {
+        width: 100%;
+    }
+
+    #addIngredientButton {
+        width: 100%;
+    }
+
+    .search-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .recipe-info {
+        padding: 10px;
+    }
+
+    .recipe-info h2 {
+        font-size: 14px;
+    }
 }

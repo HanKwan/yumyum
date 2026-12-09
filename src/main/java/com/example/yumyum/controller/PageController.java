@@ -596,4 +596,9 @@ public class PageController {
 
         return "recipe-detail";
     }
+
+    @GetMapping("/camera")
+    public String camera() {
+        return "camera";
+    }
 }

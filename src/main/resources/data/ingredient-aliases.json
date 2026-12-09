@@ -1,0 +1,16 @@
+{
+  "aliases": {
+    "garbanzo beans": ["chickpeas"],
+    "scallions": ["spring onions", "green onions"],
+    "cilantro": ["coriander leaves"],
+    "aubergine": ["eggplant"],
+    "courgette": ["zucchini"]
+  },
+  "related": {
+    "curry paste": [
+      "red curry paste",
+      "green curry paste",
+      "panang curry paste"
+    ]
+  }
+}

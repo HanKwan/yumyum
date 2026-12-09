@@ -20,6 +20,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.Map;
+import java.util.HashMap;
 
 @Service
 public class ExternalRecipeService {
@@ -304,6 +306,48 @@ public class ExternalRecipeService {
             logger.warn("Failed to load recipes for ingredient {}; returning no matches", ingredient, e);
             return emptyMealsResponse();
         }
+    }
+
+    public ArrayNode getRecipesByIngredients(List<String> ingredients) {
+        Map<String, JsonNode> recipeMap = new HashMap<>();
+        Map<String, Integer> matchCounts = new HashMap<>();
+
+        for (String ingredient : ingredients) {
+            if (ingredient == null || ingredient.isBlank()) {
+                continue;
+            }
+
+            JsonNode response = getRecipesByIngredientOrEmpty(ingredient.trim());
+
+            for (JsonNode meal : response.path("meals")) {
+                String id = meal.path("idMeal").asText();
+
+                if (id.isBlank()) {
+                    continue;
+                }
+
+                recipeMap.putIfAbsent(id, meal);
+                matchCounts.merge(id, 1, Integer::sum);
+            }
+        }
+
+        List<String> sortedIds = new ArrayList<>(matchCounts.keySet());
+
+        sortedIds.sort((id1, id2) ->
+                Integer.compare(matchCounts.get(id2), matchCounts.get(id1))
+        );
+
+        ArrayNode matchingRecipes = JsonNodeFactory.instance.arrayNode();
+
+        for (String id : sortedIds) {
+            matchingRecipes.add(recipeMap.get(id));
+
+            if (matchingRecipes.size() >= 10) {
+                break;
+            }
+        }
+
+        return matchingRecipes;
     }
 
     private JsonNode emptyMealsResponse() {

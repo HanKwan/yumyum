@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,41 +19,107 @@
             <img id="preview" alt="Selected photo">
         </div>
 
+        <!-- Photo confirmation -->
         <div id="reviewPanel" class="review-panel">
             <h2>Do you want to use this photo?</h2>
 
             <div class="review-buttons">
                 <button id="usePhoto" class="use-button">
-                    ✓
-                    <span>Use Photo</span>
+                    ✓ <span>Use Photo</span>
                 </button>
 
                 <button id="retakePhoto" class="retake-button">
-                    ↻
-                    <span>Retake</span>
+                    ↻ <span>Retake</span>
                 </button>
             </div>
+        </div>
+
+        <!-- Ready to scan -->
+        <div id="selectedPhotoPanel" class="selected-photo-panel">
+            <h2>Ready to scan?</h2>
+            <p>Check your photo before identifying the ingredients.</p>
+
+            <div class="selected-photo-buttons">
+                <button id="scanButton" class="scan-button">
+                    Scan Ingredients
+                </button>
+
+                <button id="chooseAnotherPhoto" class="gallery-button">
+                    Choose from Gallery
+                </button>
+
+                <button id="retakeSelectedPhoto" class="retake-button">
+                    Retake Photo
+                </button>
+            </div>
+        </div>
+
+        <!-- Recognized ingredients -->
+        <div id="ingredientsPanel" class="ingredients-panel" hidden>
+            <h2>Ingredients Found!</h2>
+            <p>Review or edit the ingredients before finding recipes.</p>
+
+            <div id="ingredientsList" class="ingredients-list"></div>
+
+
+            <div class="ingredient-add">
+                <h3>Add more ingredients</h3>
+
+                <div class="ingredient-input-row">
+                    <input
+                            type="text"
+                            id="newIngredientInput"
+                            placeholder="Enter an ingredient..."
+                    >
+
+                    <button type="button" id="addIngredientButton">
+                        Add
+                    </button>
+                </div>
+
+                <div id="ingredientSuggestions"></div>
+            </div>
+
+            <div class="ingredients-actions">
+                <h3>Ready to cook?</h3>
+
+                <button id="findRecipesButton" class="scan-button">
+                    Find Recipes
+                </button>
+
+                <button id="scanAgainButton" class="retake-button">
+                    Scan Another Photo
+                </button>
+            </div>
+        </div>
+
+        <!-- Recipe results -->
+        <div id="recipesPanel" class="recipes-panel" hidden>
+            <h2>Recipes You Can Make</h2>
+
+            <p id="recipeStatus"></p>
+
+            <div id="recipeResults" class="search-results"></div>
         </div>
 
         <canvas id="canvas" hidden></canvas>
 
         <input type="file" id="galleryInput" accept="image/*" hidden>
 
+        <!-- Live camera controls -->
         <div class="camera-controls" id="cameraControls">
-            <button id="photoButton" class="side-button">
-                <img id="thumbnail" alt="Last photo">
-                <span id="galleryIcon">▧</span>
-                <small>Photo</small>
-            </button>
+
+            <div class="gallery-control">
+                <button id="photoButton" class="side-button">
+                    <span id="galleryIcon">▧</span>
+                    <img id="thumbnail" alt="Last photo">
+                </button>
+                <small class="gallery-label">Gallery</small>
+            </div>
 
             <button id="takePicture" class="shutter-button">
                 <span></span>
                 <small>Take Photo</small>
-            </button>
-
-            <button id="scanButton" class="side-button">
-                ⌗
-                <small>Scan</small>
             </button>
         </div>
 
