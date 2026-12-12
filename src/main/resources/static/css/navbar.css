@@ -55,6 +55,12 @@
     color: #456b60;
 }
 
+.camera-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
 /* Mobile */
 @media (max-width: 600px) {
     .navbar {
