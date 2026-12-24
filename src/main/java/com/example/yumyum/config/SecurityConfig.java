@@ -89,7 +89,8 @@ public class SecurityConfig {
                                 "/*.css",
                                 "/css/**",
                                 "/js/**",
-                                "/images/**"
+                                "/images/**",
+                                "/uploads/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
