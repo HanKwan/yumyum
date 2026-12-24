@@ -20,7 +20,6 @@
     </div>
 
     <main class="login-container">
-
         <div class="icon">🍳</div>
 
         <h1 data-i18n="welcomeToYumYum">Welcome to YumYum</h1>
@@ -32,25 +31,23 @@
         <form id="loginForm">
             <div class="input-group">
                 <input
-                        type="email"
-                        id="email"
-                        placeholder="Email Address"
-                        data-i18n-placeholder="emailAddress"
-                        required
-                >
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    data-i18n-placeholder="emailAddress"
+                    required>
             </div>
 
             <div class="input-group">
                 <input
-                        type="password"
-                        id="password"
-                        placeholder="Password"
-                        data-i18n-placeholder="password"
-                        required
-                >
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    data-i18n-placeholder="password"
+                    required>
             </div>
 
-            <button type="submit" class="login-button" data-i18n="login">
+            <button type="submit" class="login-button" id="loginButton" data-i18n="login">
                 Login
             </button>
         </form>
@@ -61,18 +58,21 @@
             <span data-i18n="noAccount">Don't have an account?</span>
             <a th:href="@{/register}" data-i18n="createAccount">Create Account</a>
         </p>
-
     </main>
 
     <script>
         const loginForm = document.getElementById("loginForm");
         const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
 
         loginForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
             message.textContent = "";
             message.className = "message";
+
+            loginButton.disabled = true;
+            loginButton.textContent = YumYumI18n.t("loggingIn");
 
             try {
                 const response = await fetch("/api/auth/login", {
@@ -101,6 +101,10 @@
             } catch (error) {
                 message.textContent = YumYumI18n.t("connectionError");
                 message.classList.add("error");
+
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = YumYumI18n.t("login");
             }
         });
     </script>
