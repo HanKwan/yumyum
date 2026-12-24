@@ -34,8 +34,10 @@
         </form>
     </div>
 
-    <div class="hero-image" data-i18n-alt="heroImageAlt">
-        <img th:src="@{/images/pp.png}" alt="A delicious hotpot meal">
+    <div class="hero-image">
+        <img th:src="@{/images/pp.png}"
+             alt="A delicious hotpot meal"
+             data-i18n-alt="heroImageAlt">
     </div>
 </section>
 
@@ -57,7 +59,7 @@
                 <div class="filter-group">
                     <label for="discoverArea" data-i18n="area">Area</label>
                     <select id="discoverArea" name="area">
-                        <option value="">Any Areas</option>
+                        <option value="" data-i18n="anyAreas">Any Areas</option>
                         <option th:each="area : ${discoverAreas}"
                                 th:value="${area}"
                                 th:text="${area}"
@@ -69,7 +71,7 @@
                 <div class="filter-group">
                     <label for="discoverIngredient" data-i18n="ingredient">Ingredient</label>
                     <select id="discoverIngredient" name="ingredient">
-                        <option value="">Any Ingredients</option>
+                        <option value="" data-i18n="anyIngredients">Any Ingredients</option>
                         <option th:each="ingredient : ${discoverIngredients}"
                                 th:value="${ingredient}"
                                 th:text="${ingredient}"
@@ -171,7 +173,8 @@
                     </p>
 
                     <p th:if="${(selectedArea == null or selectedArea.isBlank())
-                            and (selectedIngredient == null or selectedIngredient.isBlank())}">
+                       and (selectedIngredient == null or selectedIngredient.isBlank())}"
+                       data-i18n="randomPick">
                         Random pick
                     </p>
                 </div>
@@ -181,7 +184,7 @@
 
     <!-- Recommended Recipes -->
     <section class="content-section">
-        <div class="section-heading">1
+        <div class="section-heading">
             <div>
                 <p class="section-eyebrow" data-i18n="handpicked">HANDPICKED FOR YOU</p>
                 <h2 data-i18n="recommended">Recommended Recipes</h2>
