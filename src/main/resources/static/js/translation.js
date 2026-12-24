@@ -14,6 +14,7 @@ window.YUMYUM_TRANSLATIONS = {
         createAccount: "Create Account",
         loginFailed: "Login failed.",
         loggingIn: "Logging in...",
+        backToHome: "← Back to Home",
 
         // Register
         registerTitle: "Create Account | YumYum",
@@ -251,6 +252,7 @@ window.YUMYUM_TRANSLATIONS = {
         createAccount: "アカウントを作成",
         loginFailed: "ログインに失敗しました。",
         loggingIn: "ログイン中...",
+        backToHome: "← ホームに戻る",
 
         // Register
         registerTitle: "アカウント作成 | YumYum",

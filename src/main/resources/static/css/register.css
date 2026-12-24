@@ -168,6 +168,23 @@ button {
     text-decoration: underline;
 }
 
+.back-home {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.back-home a {
+    color: #6b8068;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.back-home a:hover {
+    color: #435a41;
+    text-decoration: underline;
+}
+
 @media (max-width: 480px) {
     .register-container {
         padding: 30px 24px;
