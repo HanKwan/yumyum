@@ -4,25 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title th:text="${recipe.path('strMeal').asText()}">Recipe Details</title>
+    <title data-i18n="recipeDetailsTitle">Recipe Details</title>
 
     <link rel="stylesheet" th:href="@{/css/recipe-detail.css}">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/language.css}">
 </head>
 
 <body>
     <div th:replace="~{fragments/navbar :: navbar('')}"></div>
-
     <main class="recipe-container">
 
-        <a th:href="@{/}" class="back-link">
+        <a th:href="@{/}" class="back-link" data-i18n="backToHome">
             ← Back to Home
         </a>
 
         <!-- Recipe Header -->
         <section class="recipe-header">
-
             <div class="recipe-image-container">
                 <img th:src="${recipe.path('strMealThumb').asText()}"
                      th:alt="${recipe.path('strMeal').asText()}"
@@ -30,7 +29,9 @@
             </div>
 
             <div class="recipe-info">
-                <p class="eyebrow">DISCOVER SOMETHING DELICIOUS</p>
+                <p class="eyebrow" data-i18n="discoverSomethingDelicious">
+                    DISCOVER SOMETHING DELICIOUS
+                </p>
 
                 <h1 th:text="${recipe.path('strMeal').asText()}">
                     Recipe Name
@@ -46,17 +47,17 @@
                     </span>
                 </div>
 
-                <p class="recipe-intro">
+                <p class="recipe-intro" data-i18n="recipeIntro">
                     Explore this recipe and follow the steps to make it yourself.
                 </p>
 
                 <div class="recipe-links">
-
                     <a th:if="${!#strings.isEmpty(recipe.path('strYoutube').asText())}"
                        th:href="${recipe.path('strYoutube').asText()}"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="recipe-link youtube-link">
+                       class="recipe-link youtube-link"
+                       data-i18n="watchOnYoutube">
                         Watch on YouTube ↗
                     </a>
 
@@ -64,7 +65,8 @@
                        th:href="${recipe.path('strSource').asText()}"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="recipe-link source-link">
+                       class="recipe-link source-link"
+                       data-i18n="originalRecipe">
                         Original Recipe ↗
                     </a>
                 </div>
@@ -73,23 +75,23 @@
 
         <!-- Ingredients -->
         <section class="recipe-section">
-
             <div class="section-heading">
-                <p class="eyebrow">WHAT YOU NEED</p>
-                <h2>Ingredients</h2>
+                <p class="eyebrow" data-i18n="whatYouNeed">
+                    WHAT YOU NEED
+                </p>
+                <h2 data-i18n="ingredients">Ingredients</h2>
             </div>
 
             <ul class="ingredient-list">
                 <li th:each="i : ${#numbers.sequence(1, 20)}"
                     th:if="${!#strings.isEmpty(recipe.path('strIngredient' + i).asText())}">
-
                     <span class="ingredient-name"
                           th:text="${recipe.path('strIngredient' + i).asText()}">
                         Ingredient
                     </span>
 
                     <span class="ingredient-measure"
-                          th:text="${recipe.path('strMeasure' + i).asText()}">
+                        th:text="${recipe.path('strMeasure' + i).asText()}">
                         Measurement
                     </span>
                 </li>
@@ -98,10 +100,11 @@
 
         <!-- Instructions -->
         <section class="recipe-section instructions-section">
-
             <div class="section-heading">
-                <p class="eyebrow">LET'S GET COOKING</p>
-                <h2>Instructions</h2>
+                <p class="eyebrow" data-i18n="letsGetCooking">
+                    LET'S GET COOKING
+                </p>
+                <h2 data-i18n="instructions">Instructions</h2>
             </div>
 
             <p class="instructions-text"
@@ -112,5 +115,8 @@
     </main>
 
     <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
 </body>
 </html>

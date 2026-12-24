@@ -1,54 +1,61 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yum Yum Camera</title>
+
+    <title data-i18n="cameraTitle">Yum Yum Camera</title>
+
     <link rel="stylesheet" href="/css/camera.css">
+    <link rel="stylesheet" th:href="@{/css/language.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
 </head>
 
 <body>
-    <h1>Yum Yum Camera</h1>
-    <p>Scan your ingredients and discover recipes!</p>
+    <!--nav-->
+    <div th:replace="~{fragments/navbar :: navbar('home')}"></div>
+
+    <h1 data-i18n="cameraHeading">Yum Yum Camera</h1>
+    <p data-i18n="cameraDescription">Scan your ingredients and discover recipes!</p>
 
     <main class="camera-container">
-
         <div class="camera-screen">
             <video id="camera" autoplay playsinline></video>
-            <img id="preview" alt="Selected photo">
+            <img id="preview" alt="Selected photo" data-i18n-alt="selectedPhotoAlt">
         </div>
 
         <!-- Photo confirmation -->
         <div id="reviewPanel" class="review-panel">
-            <h2>Do you want to use this photo?</h2>
+            <h2 data-i18n="useThisPhoto">Do you want to use this photo?</h2>
 
             <div class="review-buttons">
                 <button id="usePhoto" class="use-button">
-                    ✓ <span>Use Photo</span>
+                    ✓ <span data-i18n="usePhoto">Use Photo</span>
                 </button>
 
                 <button id="retakePhoto" class="retake-button">
-                    ↻ <span>Retake</span>
+                    ↻ <span data-i18n="retake">Retake</span>
                 </button>
             </div>
         </div>
 
         <!-- Ready to scan -->
         <div id="selectedPhotoPanel" class="selected-photo-panel">
-            <h2>Ready to scan?</h2>
-            <p>Check your photo before identifying the ingredients.</p>
+            <h2 data-i18n="readyToScan">Ready to scan?</h2>
+            <p data-i18n="checkPhotoBeforeScanning">
+                Check your photo before identifying the ingredients.
+            </p>
 
             <div class="selected-photo-buttons">
-                <button id="scanButton" class="scan-button">
+                <button id="scanButton" class="scan-button" data-i18n="scanIngredients">
                     Scan Ingredients
                 </button>
 
-                <button id="chooseAnotherPhoto" class="gallery-button">
+                <button id="chooseAnotherPhoto" class="gallery-button" data-i18n="chooseFromGallery">
                     Choose from Gallery
                 </button>
 
-                <button id="retakeSelectedPhoto" class="retake-button">
+                <button id="retakeSelectedPhoto" class="retake-button" data-i18n="retakePhoto">
                     Retake Photo
                 </button>
             </div>
@@ -56,23 +63,25 @@
 
         <!-- Recognized ingredients -->
         <div id="ingredientsPanel" class="ingredients-panel" hidden>
-            <h2>Ingredients Found!</h2>
-            <p>Review or edit the ingredients before finding recipes.</p>
+            <h2 data-i18n="ingredientsFound">Ingredients Found!</h2>
+            <p data-i18n="reviewIngredients">
+                Review or edit the ingredients before finding recipes.
+            </p>
 
             <div id="ingredientsList" class="ingredients-list"></div>
 
-
             <div class="ingredient-add">
-                <h3>Add more ingredients</h3>
+                <h3 data-i18n="addMoreIngredients">Add more ingredients</h3>
 
                 <div class="ingredient-input-row">
                     <input
-                            type="text"
-                            id="newIngredientInput"
-                            placeholder="Enter an ingredient..."
+                        type="text"
+                        id="newIngredientInput"
+                        placeholder="Enter an ingredient..."
+                        data-i18n-placeholder="enterIngredient"
                     >
 
-                    <button type="button" id="addIngredientButton">
+                    <button type="button" id="addIngredientButton" data-i18n="add">
                         Add
                     </button>
                 </div>
@@ -81,13 +90,13 @@
             </div>
 
             <div class="ingredients-actions">
-                <h3>Ready to cook?</h3>
+                <h3 data-i18n="readyToCook">Ready to cook?</h3>
 
-                <button id="findRecipesButton" class="scan-button">
+                <button id="findRecipesButton" class="scan-button" data-i18n="findRecipes">
                     Find Recipes
                 </button>
 
-                <button id="scanAgainButton" class="retake-button">
+                <button id="scanAgainButton" class="retake-button" data-i18n="scanAnotherPhoto">
                     Scan Another Photo
                 </button>
             </div>
@@ -95,7 +104,7 @@
 
         <!-- Recipe results -->
         <div id="recipesPanel" class="recipes-panel" hidden>
-            <h2>Recipes You Can Make</h2>
+            <h2 data-i18n="recipesYouCanMake">Recipes You Can Make</h2>
 
             <p id="recipeStatus"></p>
 
@@ -108,24 +117,25 @@
 
         <!-- Live camera controls -->
         <div class="camera-controls" id="cameraControls">
-
             <div class="gallery-control">
                 <button id="photoButton" class="side-button">
                     <span id="galleryIcon">▧</span>
-                    <img id="thumbnail" alt="Last photo">
+                    <img id="thumbnail" alt="Last photo" data-i18n-alt="lastPhotoAlt">
                 </button>
-                <small class="gallery-label">Gallery</small>
+                <small class="gallery-label" data-i18n="gallery">Gallery</small>
             </div>
 
             <button id="takePicture" class="shutter-button">
                 <span></span>
-                <small>Take Photo</small>
+                <small data-i18n="takePhoto">Take Photo</small>
             </button>
         </div>
 
         <p id="status"></p>
     </main>
 
+    <script src="/js/translation.js"></script>
+    <script src="/js/language.js"></script>
     <script src="/js/camera.js"></script>
 </body>
 </html>

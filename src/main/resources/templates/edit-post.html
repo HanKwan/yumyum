@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Recipe | Yumyum</title>
+    <title data-i18n="editRecipeTitle">Edit Recipe | Yumyum</title>
     <link rel="stylesheet" th:href="@{/css/create-post.css}">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
 </head>
@@ -15,12 +15,15 @@
         <main class="container">
             <a href="/post-detail?id="
                th:href="@{/post-detail(id=${post.id})}"
-               class="back-link">← Back to Recipe</a>
+               class="back-link"
+               data-i18n="backToRecipe">
+                ← Back to Recipe
+            </a>
 
             <section class="form-header">
-                <p class="eyebrow">MAKE IT EVEN BETTER</p>
-                <h1>Edit your <span>recipe.</span></h1>
-                <p>Update your recipe details below.</p>
+                <p class="eyebrow" data-i18n="makeItBetter">MAKE IT EVEN BETTER</p>
+                <h1 data-i18n="editYourRecipe">Edit your <span>recipe.</span></h1>
+                <p data-i18n="updateRecipeDetails">Update your recipe details below.</p>
             </section>
 
             <form class="post-form"
@@ -35,35 +38,38 @@
                        th:value="${_csrf.token}">
 
                 <div class="form-group">
-                    <label for="title">Recipe title</label>
+                    <label for="title" data-i18n="recipeTitle">Recipe title</label>
                     <input
                             type="text"
                             id="title"
                             name="title"
                             th:value="${post.title}"
                             placeholder="e.g. Fluffy Homemade Omurice"
+                            data-i18n-placeholder="recipeTitlePlaceholder"
                             required
                     >
                 </div>
 
                 <div class="form-group">
-                    <label for="description">Description (optional)</label>
+                    <label for="description" data-i18n="descriptionOptional">Description (optional)</label>
                     <textarea
                             id="description"
                             name="description"
                             rows="4"
                             placeholder="Tell us a little about your dish..."
+                            data-i18n-placeholder="descriptionPlaceholder"
                             th:text="${post.description}"
                     ></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="imageFile">Recipe Image</label>
+                    <label for="imageFile" data-i18n="recipeImage">Recipe Image</label>
 
                     <div th:if="${post.imageUrl != null and !post.imageUrl.isEmpty()}">
-                        <p class="field-hint">Current image:</p>
+                        <p class="field-hint" data-i18n="currentImage">Current image:</p>
                         <img th:src="${post.imageUrl}"
                              alt="Current recipe image"
+                             data-i18n-alt="currentRecipeImageAlt"
                              style="max-width: 250px; border-radius: 10px; margin-bottom: 12px;">
                     </div>
 
@@ -72,42 +78,44 @@
                            name="imageFile"
                            accept="image/*">
 
-                    <p class="field-hint">
+                    <p class="field-hint" data-i18n="replaceImageHint">
                         Choose a new image only if you want to replace the current one.
                     </p>
                 </div>
 
                 <div class="form-group">
-                    <label for="ingredients">Ingredients</label>
+                    <label for="ingredients" data-i18n="ingredients">Ingredients</label>
                     <textarea
                             id="ingredients"
                             name="ingredients"
                             rows="6"
                             placeholder="1 bowl of rice&#10;2 eggs&#10;1 tbsp soy sauce"
+                            data-i18n-placeholder="ingredientsPlaceholder"
                             th:text="${post.ingredients}"
                             required
                     ></textarea>
-                    <p class="field-hint">Enter each ingredient on a new line.</p>
+                    <p class="field-hint" data-i18n="ingredientsHint">Enter each ingredient on a new line.</p>
                 </div>
 
                 <div class="form-group">
-                    <label for="instructions">Instructions</label>
+                    <label for="instructions" data-i18n="instructions">Instructions</label>
                     <textarea
                             id="instructions"
                             name="instructions"
                             rows="8"
                             placeholder="1. Prepare the ingredients&#10;2. Cook everything in a pan&#10;3. Season and serve"
+                            data-i18n-placeholder="instructionsPlaceholder"
                             th:text="${post.instructions}"
                             required
                     ></textarea>
-                    <p class="field-hint">Enter each cooking step on a new line.</p>
+                    <p class="field-hint" data-i18n="instructionsHint">Enter each cooking step on a new line.</p>
                 </div>
 
                 <div class="form-actions">
                     <a th:href="@{/post-detail(id=${post.id})}"
-                       class="cancel-button">Cancel</a>
+                       class="cancel-button" data-i18n="cancel">Cancel</a>
 
-                    <button type="submit" class="submit-button">
+                    <button type="submit" class="submit-button" data-i18n="saveChanges">
                         Save Changes
                     </button>
                 </div>
@@ -115,5 +123,9 @@
 
             <div th:replace="~{fragments/footer :: footer}"></div>
         </main>
+
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
+
     </body>
 </html>

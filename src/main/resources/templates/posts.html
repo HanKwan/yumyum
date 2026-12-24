@@ -3,20 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yumyum</title>
+
+    <title data-i18n="postsTitle">YumYum</title>
+
     <link rel="stylesheet" th:href="@{/css/posts.css}">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
-<!--    <link rel="stylesheet" th:href="@{/footer.css}">-->
 </head>
 
 <body>
-<div th:replace="~{fragments/navbar :: navbar('')}"></div>
+    <div th:replace="~{fragments/navbar :: navbar('')}"></div>
 
     <main class="container">
         <section class="hero">
-            <p class="eyebrow">GOOD FOOD, GOOD MOOD</p>
-            <h1>Made with love,<br>shared with <span>yumyum.</span></h1>
-            <p class="hero-description">
+            <p class="eyebrow" data-i18n="goodFoodGoodMood">
+                GOOD FOOD, GOOD MOOD
+            </p>
+
+            <h1>
+                <span data-i18n="madeWithLove">Made with love,</span><br>
+                <span data-i18n="sharedWith">shared with</span>
+                <span>yumyum.</span>
+            </h1>
+
+            <p class="hero-description" data-i18n="postsHeroDescription">
                 Discover delicious recipes and homemade dishes
                 shared by our cooking community.
             </p>
@@ -25,12 +34,17 @@
         <section class="posts-section">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">FROM OUR COMMUNITY</p>
-                    <h2>Latest recipes</h2>
-                </div>
-                <span class="post-count">Fresh ideas for your next meal</span>
-            </div>
+                    <p class="eyebrow" data-i18n="fromOurCommunity">
+                        FROM OUR COMMUNITY
+                    </p>
 
+                    <h2 data-i18n="latestRecipes">Latest recipes</h2>
+                </div>
+
+                <span class="post-count" data-i18n="freshMealIdeas">
+                    Fresh ideas for your next meal
+                </span>
+            </div>
 
             <div class="post-grid">
                 <article class="post-card"
@@ -48,8 +62,10 @@
                     </div>
 
                     <div class="post-content">
+                        <!-- User-generated recipe title -->
                         <h3 th:text="${post.title}">Recipe Title</h3>
 
+                        <!-- User-generated description -->
                         <p class="post-description"
                            th:text="${post.description}">
                             Recipe description
@@ -67,21 +83,21 @@
                                 0.0
                             </span>
 
-                            <span th:if="${ratingMap.containsKey(post.id)}"
-                                  th:text="|(${ratingMap.get(post.id).reviewCount} reviews)|">
-                             </span>
+                            <span th:if="${ratingMap.containsKey(post.id)}">
+                                (<span th:text="${ratingMap.get(post.id).reviewCount}">0</span>
+                                <span data-i18n="reviews">reviews</span>)
+                            </span>
 
                             <span th:unless="${ratingMap.containsKey(post.id)}">
-                                (0 reviews)
+                                (0 <span data-i18n="reviews">reviews</span>)
                             </span>
                         </div>
 
-                        <!--clickable profile-->
                         <div class="post-meta">
                             <a th:href="@{/profile(id=${post.user.id})}"
-                               th:text="|By ${post.user.username}|"
                                onclick="event.stopPropagation()">
-                                By User
+                                <span data-i18n="by">By</span>
+                                <span th:text="${post.user.username}">User</span>
                             </a>
                         </div>
                     </div>
@@ -92,10 +108,7 @@
         <div th:replace="~{fragments/footer :: footer}"></div>
     </main>
 
-<script>
-    function openPost(id) {
-        window.location.href = "/post-detail?id=" + id;
-    }
-</script>
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
 </body>
 </html>

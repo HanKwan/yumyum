@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Edit Profile | YumYum</title>
+    <title data-i18n="editProfileTitle">Edit Profile | YumYum</title>
 
     <link rel="stylesheet" th:href="@{/css/edit-profile.css}">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/language.css}">
 </head>
 
 <body>
@@ -18,8 +19,8 @@
         <section class="edit-card">
 
             <div class="page-heading">
-                <h1>Edit Profile</h1>
-                <p>Update your personal information</p>
+                <h1 data-i18n="editProfileHeading">Edit Profile</h1>
+                <p data-i18n="editProfileDescription">Update your personal information</p>
             </div>
 
             <form th:action="@{/profile/edit}"
@@ -34,18 +35,21 @@
                     <img th:if="${user.profileImage != null and !user.profileImage.isEmpty()}"
                          th:src="${user.profileImage}"
                          alt="Profile Picture"
+                         data-i18n-alt="profilePictureAlt"
                          class="profile-preview">
 
                     <img th:unless="${user.profileImage != null and !user.profileImage.isEmpty()}"
                          th:src="@{/images/default-profile.png}"
                          alt="Default Profile Picture"
+                         data-i18n-alt="defaultProfilePictureAlt"
                          class="profile-preview">
 
                     <div class="photo-info">
-                        <h3>Profile Picture</h3>
-                        <p>Choose a new picture for your profile.</p>
+                        <h3 data-i18n="profilePicture">Profile Picture</h3>
+                        <p data-i18n="chooseNewPicture">Choose a new picture for your profile.</p>
 
-                        <label for="profileImage" class="upload-button">
+                        <label for="profileImage" class="upload-button"
+                               data-i18n="choosePhoto">
                             Choose Photo
                         </label>
 
@@ -57,7 +61,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="username">Username</label>
+                    <label for="username" data-i18n="username">Username</label>
                     <input type="text"
                            id="username"
                            name="username"
@@ -66,19 +70,25 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="bio">Bio</label>
+                    <label for="bio" data-i18n="bio">Bio</label>
                     <textarea id="bio"
                               name="bio"
                               rows="5"
                               maxlength="500"
                               placeholder="Tell others a little about yourself..."
+                              data-i18n-placeholder="bioPlaceholder"
                               th:text="${user.bio}"></textarea>
-                    <small>Maximum 500 characters</small>
+                    <small data-i18n="bioMaxLength">Maximum 500 characters</small>
                 </div>
 
                 <div class="form-actions">
-                    <a th:href="@{/profile}" class="cancel-button">Cancel</a>
-                    <button type="submit" class="save-button">
+                    <a th:href="@{/profile}"
+                       class="cancel-button"
+                       data-i18n="cancel">Cancel</a>
+
+                    <button type="submit"
+                            class="save-button"
+                            data-i18n="saveChanges">
                         Save Changes
                     </button>
                 </div>
@@ -88,5 +98,8 @@
     </main>
 
     <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
 </body>
 </html>

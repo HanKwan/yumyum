@@ -4,22 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Results - YumYum</title>
+
+    <title data-i18n="searchResultsTitle">Search Results - YumYum</title>
+
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/footer.css}">
     <link rel="stylesheet" th:href="@{/css/search.css}">
+    <link rel="stylesheet" th:href="@{/css/language.css}">
 </head>
 
 <body>
     <div th:replace="~{fragments/navbar :: navbar('home')}"></div>
 
     <main class="search-page">
-
         <header class="search-header">
-            <h1>Search Results</h1>
+            <h1 data-i18n="searchResultsHeading">Search Results</h1>
 
             <p th:if="${!#strings.isEmpty(query)}">
-                Results for "<span th:text="${query}"></span>"
+                <span data-i18n="resultsFor">Results for</span>
+                "<span th:text="${query}"></span>"
             </p>
         </header>
 
@@ -28,7 +31,9 @@
                  th:if="${recipes != null and !recipes.isEmpty()}">
 
             <p class="result-count">
-                Found <strong th:text="${recipes.size()}"></strong> recipes
+                <span data-i18n="found">Found</span>
+                <strong th:text="${recipes.size()}"></strong>
+                <span data-i18n="recipes">recipes</span>
             </p>
 
             <a class="search-result-card"
@@ -41,11 +46,10 @@
 
                 <div th:unless="${!recipe.path('strMealThumb').asText().isEmpty()}"
                      class="recipe-image-placeholder">
-                    <span>No image available</span>
+                    <span data-i18n="noImageAvailable">No image available</span>
                 </div>
 
                 <div class="recipe-info">
-
                     <h2 th:text="${recipe.path('strMeal').asText()}">
                         Recipe name
                     </h2>
@@ -58,7 +62,7 @@
 
                         <span th:if="${!recipe.path('strArea').asText().isEmpty()}"
                               th:text="${recipe.path('strArea').asText()}">
-                                Area
+                            Area
                         </span>
                     </div>
 
@@ -67,7 +71,9 @@
                         Recipe description
                     </p>
 
-                    <span class="view-recipe">View Recipe →</span>
+                    <span class="view-recipe" data-i18n="viewRecipe">
+                        View Recipe →
+                    </span>
                 </div>
             </a>
         </section>
@@ -76,16 +82,23 @@
         <section class="empty-results"
                  th:if="${recipes == null or recipes.isEmpty()}">
 
-            <h2>No recipes found</h2>
+            <h2 data-i18n="noRecipesFound">No recipes found</h2>
             <p>
-                We couldn't find any recipes matching
+                <span data-i18n="couldNotFindRecipes">
+                    We couldn't find any recipes matching
+                </span>
                 "<span th:text="${query}"></span>".
             </p>
 
-            <a th:href="@{/}" class="back-home">Back to Home</a>
+            <a th:href="@{/}" class="back-home" data-i18n="backToHome">
+                Back to Home
+            </a>
         </section>
     </main>
 
     <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
 </body>
 </html>

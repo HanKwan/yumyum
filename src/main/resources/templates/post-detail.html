@@ -3,18 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Details | Yumyum</title>
+
+    <title data-i18n="recipeDetailsTitle">Recipe Details | YumYum</title>
+
     <link rel="stylesheet" th:href="@{/css/post-detail.css}">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
 </head>
 
 <body>
-<!--nav-->
-<div th:replace="~{fragments/navbar :: navbar('')}"></div>
+    <div th:replace="~{fragments/navbar :: navbar('')}"></div>
 
     <main class="container">
 
-        <a href="/posts" class="back-link">← Back to Posts</a>
+        <a href="/posts" class="back-link" data-i18n="backToPosts">
+            ← Back to Posts
+        </a>
 
         <article class="recipe">
 
@@ -26,6 +29,7 @@
 
             <div class="recipe-content">
 
+                <!-- Recipe title: user-generated content, do not translate -->
                 <h1 th:text="${post.title}">Recipe title</h1>
 
                 <div class="post-rating">
@@ -40,22 +44,24 @@
                         0.0
                     </span>
 
-                    <span th:if="${ratingMap.containsKey(post.id)}"
-                          th:text="|(${ratingMap.get(post.id).reviewCount} reviews)|">
+                    <span th:if="${ratingMap.containsKey(post.id)}">
+                        (<span th:text="${ratingMap.get(post.id).reviewCount}">0</span>
+                        <span data-i18n="reviews">reviews</span>)
                     </span>
 
                     <span th:unless="${ratingMap.containsKey(post.id)}">
-                        (0 reviews)
+                        (0 <span data-i18n="reviews">reviews</span>)
                     </span>
                 </div>
 
                 <div class="recipe-meta">
-                    <a th:href="@{/profile(id=${post.user.id})}"
-                       th:text="|By ${post.user.username}|">
-                        By user
+                    <a th:href="@{/profile(id=${post.user.id})}">
+                        <span data-i18n="by">By</span>
+                        <span th:text="${post.user.username}">user</span>
                     </a>
                 </div>
 
+                <!-- Recipe description: user-generated content -->
                 <p
                     class="recipe-description"
                     th:if="${post.description != null and !#strings.isEmpty(post.description)}"
@@ -64,46 +70,52 @@
                 </p>
 
                 <section class="ingredients">
-                    <h2>Ingredients</h2>
+                    <h2 data-i18n="ingredients">Ingredients</h2>
 
-                    <div class="ingredients-list"
-                         th:text="${post.ingredients}">
+                    <!-- User-generated ingredients -->
+                    <div class="ingredients-list" th:text="${post.ingredients}">
                         Ingredients will appear here.
                     </div>
                 </section>
 
                 <section class="instructions">
-                    <h2>Cooking Instructions</h2>
+                    <h2 data-i18n="cookingInstructions">Cooking Instructions</h2>
 
-                    <div class="instructions-list"
-                         th:text="${post.instructions}">
+                    <!-- User-generated instructions -->
+                    <div class="instructions-list" th:text="${post.instructions}">
                         Cooking instructions will appear here.
                     </div>
                 </section>
 
                 <section class="comments">
-                    <h2>Reviews</h2>
 
-                    <p class="empty-comments" th:if="${#lists.isEmpty(reviews)}">
+                    <h2 data-i18n="reviewsTitle">Reviews</h2>
+
+                    <p class="empty-comments"
+                       th:if="${#lists.isEmpty(reviews)}"
+                       data-i18n="noReviewsYet">
                         No reviews yet. Be the first to review this recipe!
                     </p>
 
-
                     <div th:each="review : ${reviews}" class="review-item">
+
                         <div class="review-header">
+
+                            <!-- Username: user-generated content -->
                             <a th:href="@{/profile(id=${review.user.id})}"
                                th:text="${review.user.username}">
                                 Username
                             </a>
 
                             <div class="review-header-actions">
+
                                 <span th:text="|★ ${review.rating}/5|">★ 5/5</span>
 
                                 <form th:if="${currentUserEmail != null
                                         and currentUserEmail == review.user.email}"
                                       th:action="@{/reviews/delete}"
                                       method="post"
-                                      onsubmit="return confirm('Are you sure you want to delete this review?');">
+                                      onsubmit="return confirm(YumYumI18n.t('confirmDeleteReview'))">
 
                                     <input type="hidden" name="id" th:value="${review.id}">
 
@@ -111,33 +123,40 @@
                                            th:name="${_csrf.parameterName}"
                                            th:value="${_csrf.token}">
 
-                                    <button type="submit" class="review-delete-button">
+                                    <button type="submit"
+                                            class="review-delete-button"
+                                            data-i18n="delete">
                                         Delete
                                     </button>
                                 </form>
                             </div>
                         </div>
 
+                        <!-- Review content: user-generated content -->
                         <p th:text="${review.content}">Review content</p>
                     </div>
 
-                    <!-- Error message -->
+                    <!-- Already reviewed error -->
                     <p th:if="${error == 'already-reviewed'}"
-                       class="error-message">
+                       class="error-message"
+                       data-i18n="alreadyReviewedError">
                         You have already reviewed this recipe.
                     </p>
 
-                    <!--message for when u already wrote review-->
+                    <!-- Existing review message -->
                     <div th:if="${currentUserReview != null}">
-                        <h3>You already reviewed this recipe</h3>
+                        <h3 data-i18n="alreadyReviewedHeading">
+                            You already reviewed this recipe
+                        </h3>
                     </div>
 
-                    <!--review form start here -->
+                    <!-- Review form -->
                     <div class="review-form"
-                            th:if="${currentUserEmail != null
-                            and currentUserEmail != post.user.email
-                            and currentUserReview == null}">
-                        <h3>Write a Review</h3>
+                         th:if="${currentUserEmail != null
+                         and currentUserEmail != post.user.email
+                         and currentUserReview == null}">
+
+                        <h3 data-i18n="writeReview">Write a Review</h3>
 
                         <form th:action="@{/reviews/new}" method="post">
 
@@ -148,46 +167,68 @@
                                    th:value="${_csrf.token}">
 
                             <div>
-                                <label for="rating">Rating</label>
+                                <label for="rating" data-i18n="rating">Rating</label>
+
                                 <select id="rating" name="rating" required>
-                                    <option value="">Choose a rating</option>
-                                    <option value="5">★★★★★ - Excellent</option>
-                                    <option value="4">★★★★ - Good</option>
-                                    <option value="3">★★★ - Average</option>
-                                    <option value="2">★★ - Poor</option>
-                                    <option value="1">★ - Very poor</option>
+                                    <option value="" data-i18n="chooseRating">
+                                        Choose a rating
+                                    </option>
+                                    <option value="5" data-i18n="excellent">
+                                        ★★★★★ - Excellent
+                                    </option>
+                                    <option value="4" data-i18n="good">
+                                        ★★★★ - Good
+                                    </option>
+                                    <option value="3" data-i18n="average">
+                                        ★★★ - Average
+                                    </option>
+                                    <option value="2" data-i18n="poor">
+                                        ★★ - Poor
+                                    </option>
+                                    <option value="1" data-i18n="veryPoor">
+                                        ★ - Very poor
+                                    </option>
                                 </select>
                             </div>
 
                             <div>
-                                <label for="content">Your review</label>
-                                <textarea id="content"
-                                          name="content"
-                                          maxlength="1000"
-                                          rows="4"
-                                          placeholder="Share your thoughts about this recipe..."
-                                          required></textarea>
+                                <label for="content" data-i18n="yourReview">
+                                    Your review
+                                </label>
+
+                                <textarea
+                                        id="content"
+                                        name="content"
+                                        maxlength="1000"
+                                        rows="4"
+                                        placeholder="Share your thoughts about this recipe..."
+                                        data-i18n-placeholder="reviewPlaceholder"
+                                        required></textarea>
                             </div>
 
-                            <button type="submit">Submit Review</button>
+                            <button type="submit" data-i18n="submitReview">
+                                Submit Review
+                            </button>
                         </form>
                     </div>
                 </section>
             </div>
         </article>
 
+        <!-- Recipe owner actions -->
         <div class="recipe-actions"
              th:if="${currentUserEmail != null
-          and currentUserEmail == post.user.email}">
+             and currentUserEmail == post.user.email}">
 
             <a th:href="@{/posts/edit(id=${post.id})}"
-               class="edit-button">
+               class="edit-button"
+               data-i18n="editRecipe">
                 Edit Recipe
             </a>
 
             <form th:action="@{/posts/delete}"
                   method="post"
-                  onsubmit="return confirm('Are you sure you want to delete this recipe?');">
+                  onsubmit="return confirm(YumYumI18n.t('confirmDeleteRecipe'))">
 
                 <input type="hidden" name="id" th:value="${post.id}">
 
@@ -195,12 +236,19 @@
                        th:name="${_csrf.parameterName}"
                        th:value="${_csrf.token}">
 
-                <button type="submit" class="delete-button">Delete Recipe</button>
+                <button type="submit"
+                        class="delete-button"
+                        data-i18n="deleteRecipe">
+                    Delete Recipe
+                </button>
             </form>
+
         </div>
 
         <div th:replace="~{fragments/footer :: footer}"></div>
-
     </main>
+
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
 </body>
 </html>
