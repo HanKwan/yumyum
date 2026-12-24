@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YumYum</title>
+    <title data-i18n="homeTitle">YumYum</title>
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
@@ -15,9 +15,9 @@
 <!-- Hero Banner -->
 <section class="hero">
     <div class="hero-content">
-        <p class="hero-eyebrow">WELCOME TO YUM YUM</p>
-        <h1>Discover Delicious Recipes</h1>
-        <p class="hero-description">
+        <p class="hero-eyebrow" data-i18n="welcome">WELCOME TO YUM YUM</p>
+        <h1 data-i18n="discoverTitle">Discover Delicious Recipes</h1>
+        <p class="hero-description" data-i18n="heroDescription">
             Find inspiration for your next meal, explore new flavors,
             and share your favorite recipes with the community.
         </p>
@@ -27,12 +27,14 @@
                     type="text"
                     name="query"
                     placeholder="Search for a recipe..."
-                    aria-label="Search for a recipe">
-            <button type="submit">Search</button>
+                    aria-label="Search for a recipe"
+                    data-i18n-placeholder="searchPlaceholder"
+                    data-i18n-aria-label="searchAriaLabel">
+            <button type="submit" data-i18n="search">Search</button>
         </form>
     </div>
 
-    <div class="hero-image">
+    <div class="hero-image" data-i18n-alt="heroImageAlt">
         <img th:src="@{/images/pp.png}" alt="A delicious hotpot meal">
     </div>
 </section>
@@ -42,9 +44,9 @@
     <section class="content-section discover-section">
         <div class="section-heading">
             <div>
-                <p class="section-eyebrow">EXPLORE SOMETHING NEW</p>
-                <h2>Discover Recipes</h2>
-                <p class="section-description">
+                <p class="section-eyebrow" data-i18n="explore">EXPLORE SOMETHING NEW</p>
+                <h2 data-i18n="discoverRecipes">Discover Recipes</h2>
+                <p class="section-description" 	data-i18n="discoverDescription">
                     Find recipes based on your favorite ingredients and cuisines.
                 </p>
             </div>
@@ -53,7 +55,7 @@
         <form th:action="@{/}" method="get" class="discover-form">
             <div class="discover-filters">
                 <div class="filter-group">
-                    <label for="discoverArea">Area</label>
+                    <label for="discoverArea" data-i18n="area">Area</label>
                     <select id="discoverArea" name="area">
                         <option value="">Any Areas</option>
                         <option th:each="area : ${discoverAreas}"
@@ -65,7 +67,7 @@
                 </div>
 
                 <div class="filter-group">
-                    <label for="discoverIngredient">Ingredient</label>
+                    <label for="discoverIngredient" data-i18n="ingredient">Ingredient</label>
                     <select id="discoverIngredient" name="ingredient">
                         <option value="">Any Ingredients</option>
                         <option th:each="ingredient : ${discoverIngredients}"
@@ -76,59 +78,66 @@
                     </select>
                 </div>
 
-                <button type="submit" class="discover-button">Discover</button>
+                <button type="submit" class="discover-button" data-i18n="discoverButton">Discover</button>
             </div>
         </form>
 
         <p class="section-description filter-description"
            th:if="${selectedArea != null and !selectedArea.isBlank()
-           and selectedIngredient != null and !selectedIngredient.isBlank()}">
-            Explore recipes using
+             and selectedIngredient != null and !selectedIngredient.isBlank()}">
+            <span data-i18n="exploreUsing">Explore recipes using</span>
             <strong th:text="${selectedArea}"></strong>
-            and
+            <span data-i18n="and">and</span>
             <strong th:text="${selectedIngredient}"></strong>
         </p>
 
         <p class="section-description filter-description"
            th:if="${selectedArea != null and !selectedArea.isBlank()
-           and (selectedIngredient == null or selectedIngredient.isBlank())}">
-            Explore recipes from <strong th:text="${selectedArea}"></strong>
+            and (selectedIngredient == null or selectedIngredient.isBlank())}">
+            <span data-i18n="exploreFrom">Explore recipes from</span>
+            <strong th:text="${selectedArea}"></strong>
         </p>
 
         <p class="section-description filter-description"
            th:if="${selectedIngredient != null and !selectedIngredient.isBlank()
-           and (selectedArea == null or selectedArea.isBlank())}">
-            Explore recipes with <strong th:text="${selectedIngredient}"></strong>
+            and (selectedArea == null or selectedArea.isBlank())}">
+            <span data-i18n="exploreWith">Explore recipes with</span>
+            <strong th:text="${selectedIngredient}"></strong>
         </p>
 
         <p class="section-description filter-description"
            th:if="${(selectedArea == null or selectedArea.isBlank())
-           and (selectedIngredient == null or selectedIngredient.isBlank())}">
+            and (selectedIngredient == null or selectedIngredient.isBlank())}"
+            data-i18n="randomSelection">
             Here's a random selection of recipes for you.
         </p>
 
         <div class="empty-state discover-empty-state"
              th:if="${discoverData.recipeName.isEmpty()}">
             <span class="discover-empty-icon" aria-hidden="true">⌕</span>
-            <h3>No recipes to show</h3>
+            <h3 data-i18n="noRecipes">No recipes to show</h3>
 
             <p th:if="${selectedArea != null and !selectedArea.isBlank()
-                       and selectedIngredient != null and !selectedIngredient.isBlank()}">
+                       and selectedIngredient != null and !selectedIngredient.isBlank()}"
+                        data-i18n="noAreaIngredient">
                 No recipes found for this area and ingredient combination.
             </p>
 
             <p th:if="${selectedArea != null and !selectedArea.isBlank()
-                       and (selectedIngredient == null or selectedIngredient.isBlank())}">
+                       and (selectedIngredient == null or selectedIngredient.isBlank())}"
+                        data-i18n="noArea">
                 No recipes found for this area. Try another area.
             </p>
 
             <p th:if="${selectedIngredient != null and !selectedIngredient.isBlank()
-                       and (selectedArea == null or selectedArea.isBlank())}">
+                       and (selectedArea == null or selectedArea.isBlank())}"
+                        data-i18n="noIngredient">
                 No recipes found for this ingredient. Try another ingredient.
             </p>
 
             <p th:if="${(selectedArea == null or selectedArea.isBlank())
-                       and (selectedIngredient == null or selectedIngredient.isBlank())}">
+                       and (selectedIngredient == null or selectedIngredient.isBlank())}"
+                        data-i18n="noAvailable">
                 No recipes available right now. Please try again later.
             </p>
         </div>
@@ -172,11 +181,11 @@
 
     <!-- Recommended Recipes -->
     <section class="content-section">
-        <div class="section-heading">
+        <div class="section-heading">1
             <div>
-                <p class="section-eyebrow">HANDPICKED FOR YOU</p>
-                <h2>Recommended Recipes</h2>
-                <p class="section-description">
+                <p class="section-eyebrow" data-i18n="handpicked">HANDPICKED FOR YOU</p>
+                <h2 data-i18n="recommended">Recommended Recipes</h2>
+                <p class="section-description" data-i18n="recommendedDescription">
                     Find something delicious to cook today.
                 </p>
             </div>
@@ -199,16 +208,17 @@
     <section class="content-section">
         <div class="section-heading">
             <div>
-                <p class="section-eyebrow">MADE BY OUR COMMUNITY</p>
-                <h2>Community Recipes</h2>
-                <p class="section-description">
+                <p class="section-eyebrow" data-i18n="communityEyebrow">MADE BY OUR COMMUNITY</p>
+                <h2 data-i18n="community">Community Recipes</h2>
+                <p class="section-description" data-i18n="communityDescription">
                     Recipes shared by the YumYum community.
                 </p>
             </div>
         </div>
 
         <div class="empty-state"
-             th:if="${#lists.isEmpty(communityRecipes)}">
+             th:if="${#lists.isEmpty(communityRecipes)}"
+             data-i18n="noCommunity">
             No community recipes yet.
         </div>
 
@@ -233,7 +243,8 @@
                         <h3 th:text="${post.title}"></h3>
 
                         <p class="community-author" th:if="${post.user != null}">
-                            By <span th:text="${post.user.username}"></span>
+                            <span data-i18n="by">By</span>
+                            <span th:text="${post.user.username}"></span>
                         </p>
                     </div>
                 </a>
@@ -243,23 +254,28 @@
                     <span class="rating-star">★</span>
                     <span th:text="${#numbers.formatDecimal(ratingMap[post.id].averageRating, 1, 1)}"></span>
                     <span class="rating-count">
-                        · <span th:text="${ratingMap[post.id].reviewCount}"></span> reviews
+                        · <span th:text="${ratingMap[post.id].reviewCount}"></span>
+                        <span data-i18n="reviews">reviews</span>
                     </span>
                 </p>
 
                 <p class="rating"
                    th:unless="${ratingMap[post.id] != null}">
                     <span class="rating-star">★</span>
-                    0.0 <span class="rating-count">· 0 reviews</span>
+                    0.0
+                    <span class="rating-count">
+                        · 0 <span data-i18n="reviews">reviews</span>
+                    </span>
                 </p>
             </div>
         </div>
     </section>
 </main>
 
-<footer>
-    <p>© 2026 YumYum. Made with love for food.</p>
-</footer>
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/translation.js}"></script>
+<script th:src="@{/js/language.js}"></script>
 
 </body>
 </html>

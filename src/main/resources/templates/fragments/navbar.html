@@ -9,13 +9,15 @@
 
         <nav>
             <a th:href="@{/}"
-               th:classappend="${activePage == 'home'} ? ' active' : ''">
+               th:classappend="${activePage == 'home'} ? ' active' : ''"
+               data-i18n="navHome">
                 Home
             </a>
 
             <a th:href="@{/posts/new}"
                class="create-button"
-               th:classappend="${activePage == 'post'} ? ' active' : ''">
+               th:classappend="${activePage == 'post'} ? ' active' : ''"
+               data-i18n="navPost">
                 ＋ Post
             </a>
 
@@ -23,7 +25,9 @@
                class="camera-button"
                th:classappend="${activePage == 'camera'} ? ' active' : ''"
                aria-label="Camera"
-               title="Camera">
+               title="Camera"
+               data-i18n-aria-label="navCamera"
+               data-i18n-title="navCamera">
                 <svg xmlns="http://www.w3.org/2000/svg"
                      width="20"
                      height="20"
@@ -37,11 +41,12 @@
                     <path d="M14 4h-4l-2 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/>
                     <circle cx="12" cy="13" r="3"/>
                 </svg>
-                <span>Camera</span>
+                <span data-i18n="navCamera">Camera</span>
             </a>
 
             <a th:href="@{/profile}"
-               th:classappend="${activePage == 'profile'} ? ' active' : ''">
+               th:classappend="${activePage == 'profile'} ? ' active' : ''"
+               data-i18n="navProfile">
                 Profile
             </a>
         </nav>
