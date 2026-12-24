@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>User Profile | YumYum</title>
+    <title data-i18n="profileTitle">User Profile | YumYum</title>
 
     <link rel="stylesheet" th:href="@{/css/profile.css}">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/language.css}">
 </head>
 
 <body>
@@ -17,6 +18,13 @@
 
     <main class="profile-container">
 
+        <div class="profile-language-row">
+            <div class="language-toggle" data-language="en" role="group" aria-label="Language">
+                <button type="button" data-language="en" aria-pressed="true">EN</button>
+                <button type="button" data-language="ja" aria-pressed="false">JP</button>
+            </div>
+        </div>
+
         <!-- Profile Header -->
         <section class="profile-header">
 
@@ -24,11 +32,13 @@
                 <img th:if="${user.profileImage != null and !user.profileImage.isEmpty()}"
                      th:src="${user.profileImage}"
                      alt="Profile Picture"
+                     data-i18n-alt="profilePictureAlt"
                      class="profile-photo">
 
                 <img th:unless="${user.profileImage != null and !user.profileImage.isEmpty()}"
                      th:src="@{/images/default-profile.png}"
                      alt="Default Profile Picture"
+                     data-i18n-alt="defaultProfilePictureAlt"
                      class="profile-photo">
 
                 <!-- changing profile pic without going to edit profile page-->
@@ -70,14 +80,15 @@
                 </p>
 
                 <p th:unless="${user.bio != null and !user.bio.isEmpty()}"
-                   class="empty-bio">
+                   class="empty-bio"
+                   data-i18n="noBio">
                     No bio yet.
                 </p>
 
                 <div class="stats">
                     <div class="stat-item">
                         <strong th:text="${#lists.size(posts)}">0</strong>
-                        <span>Posts</span>
+                        <span data-i18n="posts">Posts</span>
                     </div>
 
                 </div>
@@ -85,7 +96,9 @@
                 <div class="profile-actions"
                      th:if="${currentUserEmail != null and currentUserEmail == user.email}">
 
-                    <a th:href="@{/profile/edit}" class="edit-button">
+                    <a th:href="@{/profile/edit}"
+                       class="edit-button"
+                       data-i18n="editProfile">
                         ✏️ Edit Profile
                     </a>
 
@@ -94,7 +107,7 @@
                                th:name="${_csrf.parameterName}"
                                th:value="${_csrf.token}">
 
-                        <button type="submit" class="logout-button">
+                        <button type="submit" class="logout-button" data-i18n="logout">
                             Log Out
                         </button>
                     </form>
@@ -106,8 +119,8 @@
         <section class="my-recipes">
             <div class="section-title">
                 <div>
-                    <h2>My Recipe Posts</h2>
-                    <p>My kitchen creations</p>
+                    <h2 data-i18n="myRecipePosts">My Recipe Posts</h2>
+                    <p data-i18n="myKitchenCreations">My kitchen creations</p>
                 </div>
             </div>
 
@@ -115,7 +128,7 @@
                 <!-- Empty State -->
                 <div class="empty-message"
                      th:if="${#lists.isEmpty(posts)}">
-                    <p>This user hasn't posted any recipes yet.</p>
+                    <p data-i18n="noUserRecipes">This user hasn't posted any recipes yet.</p>
                 </div>
 
                 <!-- Recipe Cards -->
@@ -156,12 +169,13 @@
                                         0.0
                                 </span>
 
-                                <span th:if="${ratingMap.containsKey(post.id)}"
-                                      th:text="|(${ratingMap.get(post.id).reviewCount} reviews)|">
+                                <span th:if="${ratingMap.containsKey(post.id)}">
+                                    (<span th:text="${ratingMap.get(post.id).reviewCount}">0</span>
+                                    <span data-i18n="reviews">reviews</span>)
                                 </span>
 
                                 <span th:unless="${ratingMap.containsKey(post.id)}">
-                                        (0 reviews)
+                                    (0 <span data-i18n="reviews">reviews</span>)
                                 </span>
                             </div>
                         </div>
@@ -173,5 +187,7 @@
 
     <div th:replace="~{fragments/footer :: footer}"></div>
 
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
 </body>
 </html>

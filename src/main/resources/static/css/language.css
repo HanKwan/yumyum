@@ -1,0 +1,56 @@
+/* Language switch */
+.language-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+
+    display: flex;
+    width: auto;
+
+    border: 1px solid var(--green);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.language-toggle::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 50%;
+    height: 100%;
+
+    background: var(--green);
+    transition: transform 0.2s ease;
+}
+
+.language-toggle[data-language="ja"]::before {
+    transform: translateX(100%);
+}
+
+.language-toggle button {
+    position: relative;
+    z-index: 1;
+
+    width: 42px;
+    padding: 7px 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.language-toggle button[aria-pressed="true"] {
+    color: var(--white);
+}
+
+.language-toggle button:hover {
+    transform: none;
+    background: transparent;
+}

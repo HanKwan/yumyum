@@ -354,6 +354,19 @@ body {
     }
 }
 
+/* Profile language switch */
+.profile-language-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.profile-language-row .language-toggle {
+    position: relative;
+    top: auto;
+    right: auto;
+}
+
 /* Mobile */
 @media (max-width: 480px) {
     .profile-header {

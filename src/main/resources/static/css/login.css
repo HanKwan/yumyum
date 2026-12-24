@@ -30,7 +30,9 @@ body {
 .login-container {
     width: 380px;
     max-width: 100%;
-    padding: 40px 35px;
+    padding: 58px 35px;
+
+    position: relative; /* ADDED */
 
     background: var(--white);
     border: 1px solid var(--border);

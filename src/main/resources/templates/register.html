@@ -4,50 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Create Account | YumYum</title>
+    <title data-i18n="registerTitle">Create Account | YumYum</title>
 
     <link rel="stylesheet" th:href="@{/css/register.css}">
+    <link rel="stylesheet" th:href="@{/css/language.css}">
 </head>
 
 <body>
+    <div class="language-toggle" data-language="en" role="group" aria-label="Language">
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" data-language="ja" aria-pressed="false">JP</button>
+    </div>
+
     <main class="register-container">
 
         <div class="icon">🍳</div>
 
-        <h1>Create Account</h1>
+        <h1 data-i18n="createAccount">Create Account</h1>
 
-        <p class="subtitle">
+        <p class="subtitle" data-i18n="joinYumYum">
             Join YumYum and share your favorite recipes!
         </p>
 
         <form id="registerForm" novalidate>
             <div class="input-group">
-                <input type="text" id="username"
-                       placeholder="Username" required>
+                <input type="text"
+                       id="username"
+                       placeholder="Username"
+                       data-i18n-placeholder="username"
+                       required>
                 <small class="field-error" id="usernameError"></small>
             </div>
 
             <div class="input-group">
-                <input type="email" id="email"
-                       placeholder="Email Address" required>
+                <input type="email"
+                       id="email"
+                       placeholder="Email Address"
+                       data-i18n-placeholder="emailAddress"
+                       required>
                 <small class="field-error" id="emailError"></small>
             </div>
 
             <div class="input-group">
-                <input type="password" id="password"
+                <input type="password"
+                       id="password"
                        placeholder="Password (at least 8 characters)"
-                       minlength="8" required>
+                       minlength="8"
+                       data-i18n-placeholder="passwordRequirement"
+                       required>
                 <small class="field-error" id="passwordError"></small>
             </div>
 
             <div class="input-group">
-                <input type="password" id="confirmPassword"
+                <input type="password"
+                       id="confirmPassword"
                        placeholder="Confirm Password"
-                       minlength="8" required>
+                       minlength="8"
+                       data-i18n-placeholder="confirmPassword"
+                       required>
                 <small class="field-error" id="confirmPasswordError"></small>
             </div>
 
-            <button type="submit" class="register-button">
+            <button type="submit" class="register-button" data-i18n="createAccount">
                 Create Account
             </button>
         </form>
@@ -55,8 +73,10 @@
         <p class="message" id="message"></p>
 
         <p class="login-text">
-            Already have an account?
-            <a th:href="@{/login}">Login</a>
+           <span data-i18n="alreadyHaveAccount">
+               Already have an account?
+           </span>
+            <a th:href="@{/login}" data-i18n="login">Login</a>
         </p>
     </main>
 
@@ -183,5 +203,8 @@
             }
         });
     </script>
+
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
 </body>
 </html>

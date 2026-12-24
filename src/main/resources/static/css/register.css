@@ -122,6 +122,11 @@ button {
     transition: 0.2s ease;
 }
 
+.register-container {
+    position: relative;
+    padding-top: 58px;
+}
+
 .register-button {
     background: var(--green);
     color: var(--white);

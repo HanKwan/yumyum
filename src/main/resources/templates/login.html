@@ -7,19 +7,25 @@
     <meta name="_csrf" th:content="${_csrf.token}">
     <meta name="_csrf_header" th:content="${_csrf.headerName}">
 
-    <title>Login | YumYum</title>
+    <title data-i18n="loginTitle">Login | YumYum</title>
 
     <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" th:href="@{/css/language.css}">
 </head>
 
 <body>
+    <div class="language-toggle" data-language="en" role="group" aria-label="Language">
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" data-language="ja" aria-pressed="false">JP</button>
+    </div>
+
     <main class="login-container">
 
         <div class="icon">🍳</div>
 
-        <h1>Welcome to YumYum</h1>
+        <h1 data-i18n="welcomeToYumYum">Welcome to YumYum</h1>
 
-        <p class="subtitle">
+        <p class="subtitle" data-i18n="welcomeBack">
             Welcome back! Ready to share something delicious?
         </p>
 
@@ -29,6 +35,7 @@
                         type="email"
                         id="email"
                         placeholder="Email Address"
+                        data-i18n-placeholder="emailAddress"
                         required
                 >
             </div>
@@ -38,11 +45,12 @@
                         type="password"
                         id="password"
                         placeholder="Password"
+                        data-i18n-placeholder="password"
                         required
                 >
             </div>
 
-            <button type="submit" class="login-button">
+            <button type="submit" class="login-button" data-i18n="login">
                 Login
             </button>
         </form>
@@ -50,8 +58,8 @@
         <p class="message" id="message"></p>
 
         <p class="register-text">
-            Don't have an account?
-            <a th:href="@{/register}">Create Account</a>
+            <span data-i18n="noAccount">Don't have an account?</span>
+            <a th:href="@{/register}" data-i18n="createAccount">Create Account</a>
         </p>
 
     </main>
@@ -83,7 +91,7 @@
                 const data = await response.json();
 
                 if (!response.ok) {
-                    message.textContent = data.error || "Login failed.";
+                    message.textContent = data.error || YumYumI18n.t("loginFailed");
                     message.classList.add("error");
                     return;
                 }
@@ -91,10 +99,13 @@
                 window.location.href = "/";
 
             } catch (error) {
-                message.textContent = "Could not connect to the server.";
+                message.textContent = YumYumI18n.t("connectionError");
                 message.classList.add("error");
             }
         });
     </script>
+
+    <script th:src="@{/js/translation.js}"></script>
+    <script th:src="@{/js/language.js}"></script>
 </body>
 </html>
