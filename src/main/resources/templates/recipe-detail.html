@@ -16,8 +16,8 @@
     <div th:replace="~{fragments/navbar :: navbar('')}"></div>
     <main class="recipe-container">
 
-        <a th:href="@{/}" class="back-link" data-i18n="backToHome">
-            ← Back to Home
+        <a href="javascript:history.back()" class="back-link" data-i18n="back">
+            ← Back
         </a>
 
         <!-- Recipe Header -->

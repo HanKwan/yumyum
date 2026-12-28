@@ -175,6 +175,25 @@ body {
     background-color: #34564c;
 }
 
+.search-back {
+    margin-bottom: 20px;
+}
+
+.search-back button {
+    background: none;
+    border: none;
+    color: #456b60;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px 0;
+    transition: color 0.2s ease;
+}
+
+.search-back button:hover {
+    color: #ed8068;
+}
+
 /* Responsive */
 @media (max-width: 650px) {
     .search-page {

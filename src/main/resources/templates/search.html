@@ -26,6 +26,13 @@
             </p>
         </header>
 
+    <!--back to home btn-->
+    <div class="search-back">
+        <button type="button" onclick="history.back()" data-i18n="back">
+            ← Back
+        </button>
+    </div>
+
         <!-- Results found -->
         <section class="search-results"
                  th:if="${recipes != null and !recipes.isEmpty()}">
