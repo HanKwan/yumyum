@@ -46,16 +46,32 @@ public class IngredientAnalysisService {
                     "Only JPEG, PNG, and WebP images are supported.");
         }
 
+        String prompt = """
+            Analyze the uploaded image and identify its content.
+        
+            If it shows food ingredients, identify all visible ingredients.
+        
+            If it is a grocery receipt, extract the food items purchased.
+            Ignore prices, quantities, store information, payment details,
+            and non-food items.
+        
+            If it is a shopping list, extract the food items written on it.
+            The list may contain printed text or handwriting.
+            Carefully interpret handwritten words.
+            Ignore prices, quantities, checkboxes and non-food items.
+        
+            Convert identified items into simple English food names.
+            Do not guess unclear words.
+        
+            If the image is unrelated to food, return an empty array.
+        
+            Return ONLY a valid JSON array of ingredient names.
+            Do not include explanations.
+            Example: ["milk", "eggs", "tomato", "chicken"]
+            """;
+
         String base64Image = Base64.getEncoder()
                 .encodeToString(image.getBytes());
-
-        String prompt = """
-                Identify all visible food ingredients in this image.
-                Return ONLY a valid JSON array of ingredient names.
-                Use simple English names.
-                Do not include explanations or recipe suggestions.
-                Example: ["egg", "tomato", "onion"]
-                """;
 
         Map<String, Object> requestBody = Map.of(
                 "contents", List.of(
@@ -84,8 +100,6 @@ public class IngredientAnalysisService {
                 .path(0)
                 .path("text")
                 .asText();
-
-        System.out.println("gemini response: " + result);
 
         result = result
                 .replaceAll("^```json\\s*", "")

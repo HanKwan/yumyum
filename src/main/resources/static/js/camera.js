@@ -66,6 +66,12 @@ function restoreCameraState() {
     try {
         const data = JSON.parse(savedState);
 
+        recognizedIngredients = data.ingredients;
+        currentRecipes = data.recipes;
+        cameraStage = data.stage;
+
+        ingredientMessage.textContent = "";
+
         if (!Array.isArray(data.ingredients) ||
             !Array.isArray(data.recipes)) {
             return false;
@@ -495,6 +501,7 @@ function showIngredientSuggestions(
 
 function showAIValidationResults(results) {
     ingredientSuggestions.replaceChildren();
+    ingredientMessage.textContent = ""; // this will clear previous messages
 
     const uncertain = [];
     const unsupported = [];
@@ -772,7 +779,7 @@ scanButton.addEventListener("click", async function (event) {
 
     try {
         scanButton.disabled = true;
-        status.textContent = "Scanning ingredients...";
+        status.textContent = "Analyzing image...";
 
         const imageBlob = await fetch(currentPhoto)
             .then(response => response.blob());
@@ -806,7 +813,9 @@ scanButton.addEventListener("click", async function (event) {
         console.log("AI detected ingredients:", detectedIngredients);
 
         if (detectedIngredients.length === 0) {
-            throw new Error("No ingredients detected.");
+            status.textContent =
+                "No food ingredients found. Please try another image.";
+            return;
         }
 
         status.textContent = "Validating ingredients...";
