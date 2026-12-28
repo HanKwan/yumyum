@@ -15,12 +15,11 @@
 
     <main class="container">
 
-        <a href="/posts" class="back-link" data-i18n="backToPosts">
-            ← Back to Posts
+        <a onclick="history.back()" class="back-link" data-i18n="back">
+            ← Back
         </a>
 
         <article class="recipe">
-
             <img
                 th:if="${post.imageUrl != null and !#strings.isEmpty(post.imageUrl)}"
                 th:src="${post.imageUrl}"

@@ -39,6 +39,7 @@ a {
     font-size: 14px;
     font-weight: 600;
     transition: color 0.2s;
+    cursor: pointer;
 }
 
 .back-link:hover {

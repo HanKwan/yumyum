@@ -156,7 +156,6 @@ window.YUMYUM_TRANSLATIONS = {
 
         // Post Detail
         recipeDetailsTitle: "Recipe Details | YumYum",
-        backToPosts: "← Back to Posts",
         cookingInstructions: "Cooking Instructions",
         reviewsTitle: "Reviews",
         noReviewsYet: "No reviews yet. Be the first to review this recipe!",
@@ -200,6 +199,7 @@ window.YUMYUM_TRANSLATIONS = {
         noRecipesFound: "No recipes found",
         couldNotFindRecipes: "We couldn't find any recipes matching",
         backToHome: "Back to Home",
+        back: "← Back",
 
         // recipe detail
         discoverSomethingDelicious: "DISCOVER SOMETHING DELICIOUS",
@@ -235,6 +235,9 @@ window.YUMYUM_TRANSLATIONS = {
         lastPhotoAlt: "Last photo",
         gallery: "Gallery",
         takePhoto: "Take Photo",
+        ingredientAlreadyAdded: "Already added.",
+        unsupportedIngredient: '"{ingredient}" is not a supported ingredient.',
+        checkingIngredient: "Checking ingredient..."
     },
 
     ja: {
@@ -394,7 +397,6 @@ window.YUMYUM_TRANSLATIONS = {
 
         // Post Detail
         recipeDetailsTitle: "レシピ詳細 | YumYum",
-        backToPosts: "← 投稿一覧に戻る",
         cookingInstructions: "作り方",
         reviewsTitle: "レビュー",
         noReviewsYet: "まだレビューはありません。最初のレビューを投稿しましょう！",
@@ -438,6 +440,7 @@ window.YUMYUM_TRANSLATIONS = {
         noRecipesFound: "レシピが見つかりませんでした",
         couldNotFindRecipes: "次のキーワードに一致するレシピは見つかりませんでした：",
         backToHome: "ホームに戻る",
+        back: "← 戻る",
 
         // recipe detail
         discoverSomethingDelicious: "おいしい料理を見つけよう",
@@ -473,5 +476,8 @@ window.YUMYUM_TRANSLATIONS = {
         lastPhotoAlt: "最後に撮影した写真",
         gallery: "ギャラリー",
         takePhoto: "写真を撮る",
+        ingredientAlreadyAdded: "すでに追加されています。",
+        unsupportedIngredient: '「{ingredient}」は対応していない食材です。',
+        checkingIngredient: "食材を確認しています...",
     }
 };
