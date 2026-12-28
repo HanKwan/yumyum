@@ -81,7 +81,7 @@ public class PageController {
                 externalRecipeService.getRecommendedRecipes()
         );
 
-        List<Post> communityRecipes = postRepository.findRandomPosts(3);
+        List<Post> communityRecipes = postRepository.findRandomPosts(4);
 
         List<RatingSummary> summaries = reviewRepository.findRatingSummaries();
 
