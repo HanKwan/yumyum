@@ -26,6 +26,7 @@ const newIngredientInput = document.getElementById("newIngredientInput");
 const addIngredientButton = document.getElementById("addIngredientButton");
 const findRecipesButton = document.getElementById("findRecipesButton");
 const scanAgainButton = document.getElementById("scanAgainButton");
+const ingredientMessage = document.getElementById("ingredientMessage");
 
 const recipesPanel = document.getElementById("recipesPanel");
 const recipeStatus = document.getElementById("recipeStatus");
@@ -39,6 +40,68 @@ let photoConfirmed = false;
 let showingPhoto = false;
 let openingCamera = false;
 let recognizedIngredients = [];
+let currentRecipes = [];
+let cameraStage = "camera";
+
+const CAMERA_STORAGE_KEY = "yumyumCameraState";
+
+function saveCameraState(stage = cameraStage) {
+    cameraStage = stage;
+
+    sessionStorage.setItem(
+        CAMERA_STORAGE_KEY,
+        JSON.stringify({
+            stage: cameraStage,
+            ingredients: recognizedIngredients,
+            recipes: currentRecipes
+        })
+    );
+}
+
+function restoreCameraState() {
+    const savedState = sessionStorage.getItem(CAMERA_STORAGE_KEY);
+
+    if (!savedState) return false;
+
+    try {
+        const data = JSON.parse(savedState);
+
+        if (!Array.isArray(data.ingredients) ||
+            !Array.isArray(data.recipes)) {
+            return false;
+        }
+
+        recognizedIngredients = data.ingredients;
+        currentRecipes = data.recipes;
+        cameraStage = data.stage;
+
+        // Hide the live camera interface
+        cameraControls.style.display = "none";
+        reviewPanel.style.display = "none";
+        selectedPhotoPanel.style.display = "none";
+
+        video.style.display = "none";
+        preview.style.display = "none";
+
+        // Restore ingredients
+        renderIngredients();
+        ingredientsPanel.hidden = false;
+
+        if (cameraStage === "recipes") {
+            displayRecipes(currentRecipes);
+            recipesPanel.hidden = false;
+        } else {
+            recipesPanel.hidden = true;
+        }
+
+        return true;
+
+    } catch (error) {
+        console.error("Failed to restore camera state:", error);
+        sessionStorage.removeItem(CAMERA_STORAGE_KEY);
+        return false;
+    }
+}
 
 function getCsrfToken() {
     const cookie = document.cookie
@@ -120,6 +183,10 @@ async function openCamera() {
 }
 
 window.addEventListener("DOMContentLoaded", function () {
+    if (restoreCameraState()) {
+        return;
+    }
+
     cameraControls.style.display = "flex";
     photoButton.style.display = "flex";
 
@@ -237,6 +304,11 @@ function showPhoto(photo, askConfirmation = false) {
 }
 
 async function returnToCamera() {
+    sessionStorage.removeItem(CAMERA_STORAGE_KEY);
+
+    currentRecipes = [];
+    cameraStage = "camera";
+
     currentPhoto = null;
     photoConfirmed = false;
     showingPhoto = false;
@@ -347,6 +419,7 @@ function renderIngredients() {
         removeButton.addEventListener("click", function () {
             recognizedIngredients.splice(index, 1);
             renderIngredients();
+            saveCameraState("ingredients");
         });
 
         chip.append(name, removeButton);
@@ -360,13 +433,18 @@ function addValidatedIngredient(ingredient, clearSuggestions = true) {
         item => item.toLowerCase() === ingredient.toLowerCase()
     );
 
-    if (alreadyExists) return;
+    if (alreadyExists) {
+        ingredientMessage.textContent = "Already added.";
+        return;
+    }
 
     recognizedIngredients.push(ingredient);
 
     newIngredientInput.value = "";
+    ingredientMessage.textContent = "";
 
     renderIngredients();
+    saveCameraState("ingredients");
 
     if (clearSuggestions) {
         ingredientSuggestions.replaceChildren();
@@ -585,6 +663,7 @@ async function addIngredient() {
     );
 
     if (alreadyExists) {
+        ingredientMessage.textContent = translations[currentLanguage].ingredientAlreadyAdded;
         newIngredientInput.value = "";
         return;
     }
@@ -592,7 +671,7 @@ async function addIngredient() {
     try {
         addIngredientButton.disabled = true;
 
-        ingredientSuggestions.textContent = "Checking ingredient...";
+        ingredientSuggestions.textContent = translations[currentLanguage].checkingIngredient;
 
         const result = await validateIngredient(ingredient);
 
@@ -606,7 +685,8 @@ async function addIngredient() {
 
         } else {
             ingredientSuggestions.textContent =
-                `"${ingredient}" is not a supported ingredient.`;
+                translations[currentLanguage].unsupportedIngredient
+                    .replace("{ingredient}", ingredient);
         }
 
     } catch (error) {
@@ -762,6 +842,7 @@ scanButton.addEventListener("click", async function (event) {
         selectedPhotoPanel.style.display = "none";
         ingredientsPanel.hidden = false;
         recipesPanel.hidden = true;
+        saveCameraState("ingredients");
 
         status.textContent = "";
 
@@ -782,6 +863,10 @@ newIngredientInput.addEventListener("keydown", function (event) {
         event.preventDefault();
         addIngredient();
     }
+});
+
+newIngredientInput.addEventListener("input", function () {
+    ingredientMessage.textContent = "";
 });
 
 findRecipesButton.addEventListener("click", async function () {
@@ -812,7 +897,11 @@ findRecipesButton.addEventListener("click", async function () {
 
         const recipes = await response.json();
 
+        currentRecipes = recipes;
+
         displayRecipes(recipes);
+
+        saveCameraState("recipes");
 
     } catch (error) {
         console.error("Recipe search error:", error);

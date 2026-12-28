@@ -12,7 +12,6 @@ body {
 }
 
 /* Page heading */
-
 body > h1 {
     color: #426b45;
     font-size: 32px;
@@ -26,7 +25,6 @@ body > p {
 }
 
 /* Main camera card */
-
 .camera-container {
     max-width: 620px;
     margin: 0 auto;
@@ -38,7 +36,6 @@ body > p {
 }
 
 /* Camera preview */
-
 .camera-screen {
     width: 100%;
     height: 430px;
@@ -66,7 +63,6 @@ body > p {
 }
 
 /* Camera controls */
-
 .camera-controls {
     display: flex;
     justify-content: center;
@@ -76,7 +72,6 @@ body > p {
 }
 
 /* Gallery button */
-
 .gallery-control {
     width: 90px;
     display: flex;
@@ -127,7 +122,6 @@ body > p {
 }
 
 /* Shutter button */
-
 .shutter-button {
     width: 76px;
     height: 76px;
@@ -164,7 +158,6 @@ body > p {
 }
 
 /* Photo confirmation */
-
 .review-panel {
     display: none;
     flex-direction: column;
@@ -215,7 +208,6 @@ body > p {
 }
 
 /* Ready to scan */
-
 .selected-photo-panel {
     display: none;
     flex-direction: column;
@@ -353,7 +345,7 @@ body > p {
 /* Input row */
 .ingredient-input-row {
     display: flex;
-    flex: 1;
+    flex: 1 1 100%;
     width: 100%;
     gap: 10px;
 }
@@ -626,6 +618,15 @@ button:active {
 
 [hidden] {
     display: none !important;
+}
+
+.ingredient-message {
+    flex-basis: 100%;
+    width: 100%;
+    min-height: 18px;
+    margin: 0;
+    color: #ed8068;
+    font-size: 0.85rem;
 }
 
 /* Mobile */
